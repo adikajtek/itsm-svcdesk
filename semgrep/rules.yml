@@ -1,0 +1,13 @@
+# ai-generated: 100% - ChatGPT drafted two service-specific Semgrep guard rules from the svcdesk implementation; I reviewed and tested them.
+rules:
+  - id: svcdesk-configured-sqlite-db
+    languages: [python]
+    severity: INFO
+    message: svcdesk persistence opens the configured DB_PATH rather than an ad-hoc database path
+    pattern: sqlite3.connect(DB_PATH)
+
+  - id: svcdesk-test-clock-header
+    languages: [python]
+    severity: INFO
+    message: svcdesk test-clock support reads the dedicated X-Test-Clock request header
+    pattern: $REQUEST.headers.get("X-Test-Clock")
