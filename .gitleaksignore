@@ -3,3 +3,5 @@
 # <file>:<rule id>:<line>, as the gate's log prints it). The ignore-policy job enforces CI-SPEC.md P-06: directly above
 # every entry, '#' lines of your own giving the reason, at least 20 characters in total. Leave the blank line below.
 
+# Historical Lab 3 Kubernetes evidence contains a non-production value captured for coursework; keep the artifact unchanged.
+k8s/evidence.json:generic-api-key:5320
