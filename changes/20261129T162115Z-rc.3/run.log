@@ -1,0 +1,28 @@
+16:21:15 candidate itsmlab.local/lab6-candidate:886dddaad0bb, stable ghcr.io/swasik/svcdesk-v2-seeded:2.0.0, strategy canary
+16:21:15 config: SLO window 28d; availability 0.995 (max burn 10); latency 0.99 under 0.3s (max burn 10); min_requests 150; interval 5s; timeout 170s; steps 10 50 % for 45 20 s
+16:21:15 Prometheus http://prometheus:9090; Caddy admin http://edge:2019
+16:21:15 weights now 100 0
+16:21:15 action [closed-loop] confirm weights 100/0 before starting the candidate
+ Container itsmlab6-9673b822-svcdesk-canary-1 Recreate 
+ Container itsmlab6-9673b822-svcdesk-canary-1 Recreated 
+ Container itsmlab6-9673b822-svcdesk-canary-1 Starting 
+ Container itsmlab6-9673b822-svcdesk-canary-1 Started 
+ Container itsmlab6-9673b822-svcdesk-canary-1 Waiting 
+ Container itsmlab6-9673b822-svcdesk-canary-1 Healthy 
+16:21:16 svcdesk-canary runs itsmlab.local/lab6-candidate:886dddaad0bb
+16:21:16 action [closed-loop] start svcdesk-canary with the candidate at weight 0
+16:21:21 Prometheus: canary target up = 1
+16:21:21 action [read-only] read the canary target state from Prometheus
+16:21:21 weights now 90 10
+16:21:21 action [closed-loop] set weights 90/10 for canary step 1
+16:21:21 action [read-only] capture Prometheus counter baselines for canary step 1
+16:21:26 action [read-only] read canary SLIs from Prometheus at weight 10: requests=0, 5xx=0, slow=0
+16:21:26 gate step 1 weight=10 elapsed=5s requests=0 5xx=0 availability_bad=0 slow=0 latency_bad=0
+16:21:31 action [read-only] read canary SLIs from Prometheus at weight 10: requests=17, 5xx=0, slow=4
+16:21:31 gate step 1 weight=10 elapsed=10s requests=17 5xx=0 availability_bad=0 slow=4 latency_bad=0.2352941176
+16:21:36 action [read-only] read canary SLIs from Prometheus at weight 10: requests=37, 5xx=0, slow=12
+16:21:36 gate step 1 weight=10 elapsed=15s requests=37 5xx=0 availability_bad=0 slow=12 latency_bad=0.3243243243
+16:21:36 weights now 100 0
+16:21:36 action [closed-loop] set weights 100/0 and roll back the candidate
+16:21:36 record: /tmp/itsmlab6-93bn3jla/run-1-rc.3/record/CHANGE.md
+16:21:36 outcome: rolled-back - latency: 12 of 37 canary searches exceeded 0.3s (32.43243243 percent) against 10 percent at weight 10 (21 s)

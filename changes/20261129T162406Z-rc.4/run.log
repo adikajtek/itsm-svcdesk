@@ -1,0 +1,28 @@
+16:24:06 candidate itsmlab.local/lab6-candidate:362a285d6bda, stable ghcr.io/swasik/svcdesk-v2-seeded:2.0.0, strategy canary
+16:24:06 config: SLO window 28d; availability 0.995 (max burn 10); latency 0.99 under 0.3s (max burn 10); min_requests 150; interval 5s; timeout 170s; steps 10 50 % for 45 20 s
+16:24:06 Prometheus http://prometheus:9090; Caddy admin http://edge:2019
+16:24:06 weights now 100 0
+16:24:06 action [closed-loop] confirm weights 100/0 before starting the candidate
+ Container itsmlab6-9673b822-svcdesk-canary-1 Recreate 
+ Container itsmlab6-9673b822-svcdesk-canary-1 Recreated 
+ Container itsmlab6-9673b822-svcdesk-canary-1 Starting 
+ Container itsmlab6-9673b822-svcdesk-canary-1 Started 
+ Container itsmlab6-9673b822-svcdesk-canary-1 Waiting 
+ Container itsmlab6-9673b822-svcdesk-canary-1 Healthy 
+16:24:07 svcdesk-canary runs itsmlab.local/lab6-candidate:362a285d6bda
+16:24:07 action [closed-loop] start svcdesk-canary with the candidate at weight 0
+16:24:12 Prometheus: canary target up = 1
+16:24:12 action [read-only] read the canary target state from Prometheus
+16:24:12 weights now 90 10
+16:24:12 action [closed-loop] set weights 90/10 for canary step 1
+16:24:12 action [read-only] capture Prometheus counter baselines for canary step 1
+16:24:17 action [read-only] read canary SLIs from Prometheus at weight 10: requests=0, 5xx=0, slow=0
+16:24:17 gate step 1 weight=10 elapsed=5s requests=0 5xx=0 availability_bad=0 slow=0 latency_bad=0
+16:24:22 action [read-only] read canary SLIs from Prometheus at weight 10: requests=10, 5xx=1, slow=0
+16:24:22 gate step 1 weight=10 elapsed=10s requests=10 5xx=1 availability_bad=0.1 slow=0 latency_bad=0
+16:24:27 action [read-only] read canary SLIs from Prometheus at weight 10: requests=30, 5xx=12, slow=0
+16:24:27 gate step 1 weight=10 elapsed=15s requests=30 5xx=12 availability_bad=0.4 slow=0 latency_bad=0
+16:24:27 weights now 100 0
+16:24:27 action [closed-loop] set weights 100/0 and roll back the candidate
+16:24:27 record: /tmp/itsmlab6-qluao86t/run-1-rc.4/record/CHANGE.md
+16:24:27 outcome: rolled-back - availability: 12 of 30 canary searches failed (40 percent) against 5 percent at weight 10 (21 s)

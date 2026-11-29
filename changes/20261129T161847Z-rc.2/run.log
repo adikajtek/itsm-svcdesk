@@ -1,0 +1,53 @@
+16:18:47 candidate itsmlab.local/lab6-candidate:4aceee5a73a7, stable ghcr.io/swasik/svcdesk-v2-seeded:2.0.0, strategy canary
+16:18:47 config: SLO window 28d; availability 0.995 (max burn 10); latency 0.99 under 0.3s (max burn 10); min_requests 150; interval 5s; timeout 170s; steps 10 50 % for 45 20 s
+16:18:47 Prometheus http://prometheus:9090; Caddy admin http://edge:2019
+16:18:47 weights now 100 0
+16:18:47 action [closed-loop] confirm weights 100/0 before starting the candidate
+ Container itsmlab6-9673b822-svcdesk-canary-1 Recreate 
+ Container itsmlab6-9673b822-svcdesk-canary-1 Recreated 
+ Container itsmlab6-9673b822-svcdesk-canary-1 Starting 
+ Container itsmlab6-9673b822-svcdesk-canary-1 Started 
+ Container itsmlab6-9673b822-svcdesk-canary-1 Waiting 
+ Container itsmlab6-9673b822-svcdesk-canary-1 Healthy 
+16:18:48 svcdesk-canary runs itsmlab.local/lab6-candidate:4aceee5a73a7
+16:18:48 action [closed-loop] start svcdesk-canary with the candidate at weight 0
+16:18:53 Prometheus: canary target up = 1
+16:18:53 action [read-only] read the canary target state from Prometheus
+16:18:53 weights now 90 10
+16:18:53 action [closed-loop] set weights 90/10 for canary step 1
+16:18:53 action [read-only] capture Prometheus counter baselines for canary step 1
+16:18:58 action [read-only] read canary SLIs from Prometheus at weight 10: requests=10, 5xx=0, slow=0
+16:18:58 gate step 1 weight=10 elapsed=5s requests=10 5xx=0 availability_bad=0 slow=0 latency_bad=0
+16:19:03 action [read-only] read canary SLIs from Prometheus at weight 10: requests=30, 5xx=0, slow=0
+16:19:03 gate step 1 weight=10 elapsed=10s requests=30 5xx=0 availability_bad=0 slow=0 latency_bad=0
+16:19:08 action [read-only] read canary SLIs from Prometheus at weight 10: requests=50, 5xx=0, slow=0
+16:19:08 gate step 1 weight=10 elapsed=15s requests=50 5xx=0 availability_bad=0 slow=0 latency_bad=0
+16:19:13 action [read-only] read canary SLIs from Prometheus at weight 10: requests=70, 5xx=0, slow=0
+16:19:13 gate step 1 weight=10 elapsed=20s requests=70 5xx=0 availability_bad=0 slow=0 latency_bad=0
+16:19:18 action [read-only] read canary SLIs from Prometheus at weight 10: requests=90, 5xx=0, slow=0
+16:19:18 gate step 1 weight=10 elapsed=25s requests=90 5xx=0 availability_bad=0 slow=0 latency_bad=0
+16:19:23 action [read-only] read canary SLIs from Prometheus at weight 10: requests=110, 5xx=0, slow=0
+16:19:23 gate step 1 weight=10 elapsed=30s requests=110 5xx=0 availability_bad=0 slow=0 latency_bad=0
+16:19:28 action [read-only] read canary SLIs from Prometheus at weight 10: requests=130, 5xx=0, slow=0
+16:19:28 gate step 1 weight=10 elapsed=35s requests=130 5xx=0 availability_bad=0 slow=0 latency_bad=0
+16:19:33 action [read-only] read canary SLIs from Prometheus at weight 10: requests=150, 5xx=0, slow=0
+16:19:33 gate step 1 weight=10 elapsed=40s requests=150 5xx=0 availability_bad=0 slow=0 latency_bad=0
+16:19:38 action [read-only] read canary SLIs from Prometheus at weight 10: requests=170, 5xx=0, slow=0
+16:19:38 gate step 1 weight=10 elapsed=45s requests=170 5xx=0 availability_bad=0 slow=0 latency_bad=0
+16:19:38 step 1 passed at weight 10 after 45s with 170 canary searches; availability bad share 0, latency bad share 0
+16:19:38 weights now 50 50
+16:19:38 action [closed-loop] set weights 50/50 for canary step 2
+16:19:38 action [read-only] capture Prometheus counter baselines for canary step 2
+16:19:44 action [read-only] read canary SLIs from Prometheus at weight 50: requests=41, 5xx=0, slow=0
+16:19:44 gate step 2 weight=50 elapsed=5s requests=41 5xx=0 availability_bad=0 slow=0 latency_bad=0
+16:19:49 action [read-only] read canary SLIs from Prometheus at weight 50: requests=140, 5xx=0, slow=0
+16:19:49 gate step 2 weight=50 elapsed=11s requests=140 5xx=0 availability_bad=0 slow=0 latency_bad=0
+16:19:54 action [read-only] read canary SLIs from Prometheus at weight 50: requests=239, 5xx=1, slow=0
+16:19:54 gate step 2 weight=50 elapsed=16s requests=239 5xx=1 availability_bad=0.004184100418 slow=0 latency_bad=0
+16:19:59 action [read-only] read canary SLIs from Prometheus at weight 50: requests=340, 5xx=1, slow=0
+16:19:59 gate step 2 weight=50 elapsed=21s requests=340 5xx=1 availability_bad=0.002941176471 slow=0 latency_bad=0
+16:19:59 step 2 passed at weight 50 after 21s with 340 canary searches; availability bad share 0.002941176471, latency bad share 0
+16:19:59 weights now 0 100
+16:19:59 action [closed-loop] set weights 0/100 and promote the candidate
+16:19:59 record: /tmp/itsmlab6-khj46m31/run-1-rc.2/record/CHANGE.md
+16:19:59 outcome: promoted - step 2 passed at weight 50 after 21s with 340 canary searches; availability bad share 0.002941176471, latency bad share 0; all configured steps passed (72 s)
