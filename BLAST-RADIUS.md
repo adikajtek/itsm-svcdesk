@@ -1,3 +1,7 @@
+---
+lab6_blast_radius:
+  postmortem_action: {bug: ITSM-45, commit: 3871a55ae9445631369478ca3cec2215e5333c1a}
+---
 <!-- ai-generated: 90% - ChatGPT drafted the reasoning from my measured Lab 6 practice runs; I reviewed the arithmetic, measurements and conclusions. -->
 
 # Blast radius
@@ -36,3 +40,12 @@ I classify this release as a standard change. The procedure is repeatable and pr
 Reading Prometheus is a read-only action because it observes release evidence without changing the service. Starting the candidate at zero user weight, changing the routing weights, promoting the candidate and restoring 100/0 are closed-loop actions: the automation both decides and acts under a policy that was authorised before the run. There is no interactive approve-then-act action because stdin is intentionally unavailable during grading and because waiting for a human after a bad threshold is crossed would increase blast radius.
 
 In a production process I would want human approval before the run when the release procedure itself changes: for example, a new SLI, a materially different burn-rate threshold, a larger first weight, a new routing mechanism, or a rollback plan that has not been exercised. I would not place approval between detection and rollback. Once the pre-authorised safety condition fails, rollback should remain automatic; the person should review the evidence afterwards and decide whether a later release attempt is justified.
+
+## Postmortem action
+
+The declared Lab 4 checkpoint postmortem identified ITSM-45: write the “switch the last flags off first” step into the checkout runbook. The incident showed why rollback order matters: when several changes happen close together, changing unrelated components first increases recovery time and makes it harder to identify the change that actually caused the customer-visible degradation.
+
+The commit referenced in this file adds `release/checkout-runbook.md`. Its recovery procedure explicitly tells the operator to disable the most recently changed feature flags first and to work backwards through flag changes while observing checkout symptoms and release telemetry. This implements the process action without weakening the automated Lab 6 release gate.
+
+A normal run of `deploy.sh` still performs its own closed-loop rollback when availability, latency, or canary progress violates the release policy: Caddy is restored to 100% stable and 0% candidate. The runbook addresses the adjacent operator procedure for a flag-related incident. The Lab 6 practice runs demonstrate that the automated part already fails closed; the new runbook documents the ordering to use when feature flags are also part of the change. It does not automate flag mutation itself, so an operator must still identify the relevant flag changes and execute that part of recovery.
+
